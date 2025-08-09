@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Branding and Application Platform</title>
+  <style>
+    /* Basic reset */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; color: #111; }
+    html { scroll-behavior: smooth; }
+
+    /* Header */
+    header { position: sticky; top: 0; z-index: 40; background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85)); backdrop-filter: blur(6px); border-bottom: 1px solid rgba(16,24,40,0.04); }
+    .container { max-width: 1200px; margin: 0 auto; padding: 18px; }
+    .nav { display: flex; align-items: center; gap: 18px; position: relative; }
+    .logo { font-family: 'Brush Script MT', cursive; font-size: 28px; color: #0b0b0b; }
+    .search { flex: 1; display: flex; align-items: center; }
+    .search input { width: 100%; padding: 12px 18px; border-radius: 999px; border: 1px solid #eee; background: #fafafa; }
+
+    nav { display: flex; }
+    nav ul { display: flex; gap: 16px; list-style: none; align-items: center; }
+    nav a { color: #111; text-decoration: none; font-weight: 600; padding: 8px 10px; border-radius: 8px; transition: background 0.2s; }
+    nav a:hover { background: #f3f4f6; }
+    nav a.active { background: #e0e7ff; color: #1e3a8a; }
+
+    .cta { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+    .btn { padding: 8px 14px; border-radius: 999px; border: 0; font-weight: 700; cursor: pointer; }
+    .btn.primary { background: #0f172a; color: white; }
+    .btn.ghost { background: transparent; border: 1px solid rgba(16,24,40,0.06); }
+
+    /* Hero */
+    .hero { padding: 56px 0 24px; }
+    .hero h1 { text-align: center; font-size: 44px; margin-bottom: 14px; }
+    .hero p { text-align: center; color: #6b7280; max-width: 820px; margin: 0 auto; }
+
+    /* Grid */
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 34px; }
+
+    /* Card styling */
+    .card {
+      background: linear-gradient(180deg, #fff, #f9fafb);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06),
+                  0 8px 20px rgba(0,0,0,0.08);
+      min-height: 180px;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08),
+                  0 12px 24px rgba(0,0,0,0.12);
+    }
+
+    .card img {
+      width: 100%;
+      height: auto;
+      max-height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      transition: filter 0.2s ease;
+    }
+    .card:hover img { filter: brightness(1.05); }
+
+    .meta { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+    .avatar { width: 32px; height: 32px; border-radius: 999px; background: #ddd; }
+    .meta .title { font-weight: 700; }
+    .meta .stats { margin-left: auto; color: #6b7280; display: flex; gap: 12px; }
+
+    /* Section spacing */
+    section { padding: 36px 0; scroll-margin-top: 80px; }
+
+    /* Badge */
+    .badge { font-size: 12px; padding: 6px 8px; border-radius: 999px; background: #dbeafe; color: #1e3a8a; font-weight: 700; }
+
+    /* Mobile menu toggle */
+    .menu-toggle { display: none; flex-direction: column; gap: 4px; cursor: pointer; }
+    .menu-toggle span { width: 24px; height: 2px; background: #111; border-radius: 2px; }
+
+    /* Popup Modal (colorful) */
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.9);
+      background: linear-gradient(135deg, #ffffff, #f0f4ff);
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+      padding: 20px 24px;
+      width: 90%;
+      max-width: 420px;
+      z-index: 1000;
+      animation: popIn 0.3s ease forwards;
+      color: #1e293b;
+      display: none;
+    }
+    .modal h2 { margin-bottom: 8px; font-size: 1.6rem; color: #1d4ed8; }
+    .modal p { margin: 6px 0; font-size: 0.95rem; line-height: 1.4; }
+    .modal p strong { color: #9333ea; }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .modal-close:hover { background: #dc2626; }
+
+    /* Dark overlay */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 999;
+      display: none;
+      animation: fadeIn 0.3s ease forwards;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+      to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* Responsive */
+    @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 900px) {
+      nav { position: absolute; top: 64px; left: 0; width: 100%; background: white; border-top: 1px solid #eee; flex-direction: column; padding: 10px; display: none; }
+      nav.open { display: flex; }
+      nav ul { flex-direction: column; gap: 8px; }
+      nav a { display: block; padding: 10px; }
+      .menu-toggle { display: flex; }
+      .search { order: 3; width: 100%; margin-top: 10px; }
+      .cta {
+       display: flex;
+       flex-direction: column;
+       gap: 10px;
+       margin-top: 10px;
+       }
+       .cta .btn {
+       width: 100%;
+       }
+} 
+    
+    @media (max-width: 700px) {
+      .hero h1 { font-size: 26px; }
+      .hero p { font-size: 14px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">Brand<span style="color: tomato;">Mark</span></div>
+      <div class="search"><input type="search" placeholder="What are you looking for?" aria-label="Search"></div>
+      <div class="menu-toggle" id="menu-btn"><span></span><span></span><span></span></div>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#collections">Partnerships</a></li>
+          <li><a href="#add-service">Add Product</a></li>
+        </ul>
+        <div class="cta">
+        <a href="serSignup.html">
+        <button class="btn ghost">Sign up</button>
+        </a>
+        <a href="serLogin.html">
+        <button class="btn primary">Log in</button>
+        </a>
+      </nav>
+      
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero">
+      <h1>Find new Products and Services</h1>
+      <p>A centralized portal where businesses can showcase their brand, upload marketing materials, and allow customers to apply for services or partnerships online</p>
+    </section>
+
+    <section id="collections">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h2 style="font-size:20px">Explore Products</h2>
+        <div class="badge">Products</div>
+      </div>
+      <div class="grid">
+        <article class="card" data-company="codegnan"><img src="./p5.jpg" alt="Codegnan"><div class="meta"><div class="avatar"></div><div><div class="title">Codegnan</div></div></div></article>
+        <article class="card" data-company="adobe"><img src="./p1.png" alt="Adobe"><div class="meta"><div class="avatar"></div><div><div class="title">Adobe</div></div></div></article>
+        <article class="card" data-company="canva"><img src="./p2.jpg" alt="Canva"><div class="meta"><div class="avatar"></div><div><div class="title">Canva</div></div></div></article>
+        <article class="card" data-company="perplexity"><img src="./p3.jpg" alt="Perplexity"><div class="meta"><div class="avatar"></div><div><div class="title">Perplexity</div></div></div></article>
+        <article class="card" data-company="capcut"><img src="./p4.jpg" alt="CapCut"><div class="meta"><div class="avatar"></div><div><div class="title">CapCut</div></div></div></article>
+        <article class="card" data-company="figma"><img src="./p6.png" alt="Figma"><div class="meta"><div class="avatar"></div><div><div class="title">Fastrack</div></div></div></article>
+      </div>
+    </section>
+
+    <!-- Add Your Service Section -->
+    <section id="add-service" style="padding: 36px 0; border-top: 1px solid #eee; margin-top: 40px;">
+      <h2 style="font-size: 20px; margin-bottom: 16px;">Add Your Service</h2>
+      <form id="serviceForm" style="display: flex; flex-direction: column; gap: 12px; max-width: 400px;">
+        <input type="text" id="serviceTitle" placeholder="Product/Service Title" required style="padding: 8px; border: 1px solid #ccc; border-radius: 6px;">
+        <textarea id="serviceSpecs" placeholder="Specifications" required style="padding: 8px; border: 1px solid #ccc; border-radius: 6px;"></textarea>
+        <input type="url" id="serviceLink" placeholder="Website Link (https://...)" required style="padding: 8px; border: 1px solid #ccc; border-radius: 6px;">
+        <input type="file" id="serviceImage" accept="image/*" required style="padding: 8px; border: 1px solid #ccc; border-radius: 6px;">
+        <button type="submit" class="btn primary" style="width: fit-content;">Submit</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Overlay + Modal -->
+  <div class="modal-overlay" id="modalOverlay"></div>
+  <div class="modal" id="infoModal">
+    <button class="modal-close" id="modalClose">&times;</button>
+    <h2 id="modalTitle"></h2>
+    <p id="modalAchievements"></p>
+    <p id="modalSpecialities"></p>
+    <p id="modalQuality"></p>
+    <p id="modalExtra"></p>
+    <p><a id="modalLink" href="#" target="_blank" style="color:#2563eb;font-weight:600;text-decoration:underline">Visit Website</a></p>
+  </div>
+
+  <footer style="border-top:1px solid #f1f5f9;margin-top:40px;padding:30px 0;background:#141414">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <div style="color:#edf0f7">© 2025 BrandMark. Businesses can showcase their brand, upload marketing materials, and allow customers to apply for services or partnerships online.</div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a style="color: white;" href="#home">Home</a>
+        <a style="color: white;" href="#collections">Products</a>
+        <a style="color: white;" href="#service">Add Product</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const nav = document.querySelector('nav');
+    menuBtn.addEventListener('click', () => nav.classList.toggle('open'));
+
+    const businessData = {
+      codegnan: { title: "Codegnan", achievements: "Trained over 50,000 students globally in cutting-edge tech skills.", specialities: "Python, Java, Machine Learning, Career Guidance.", quality: "Hands-on learning with live projects.", extra: "Partnerships with top IT companies for guaranteed internships.", link: "https://codegnan.com" },
+      adobe: { title: "Adobe", achievements: "Creators of Photoshop, Illustrator, and Acrobat — industry-leading tools.", specialities: "Creative design, video editing, document solutions.", quality: "Professional-grade tools with unmatched reliability.", extra: "Awarded 'Best Creative Software Company' for multiple years.", link: "https://adobe.com" },
+      canva: { title: "Canva", achievements: "Over 100 million monthly active users.", specialities: "Drag-and-drop design, templates, branding kits.", quality: "User-friendly yet powerful enough for professionals.", extra: "Supports real-time team collaboration.", link: "https://canva.com" },
+      perplexity: { title: "Perplexity", achievements: "Leading AI Q&A platform with trusted sources.", specialities: "Natural language search, fact-based answers.", quality: "High accuracy with source citations.", extra: "Growing AI model capabilities every month.", link: "https://perplexity.ai" },
+      capcut: { title: "CapCut", achievements: "Over 500 million downloads worldwide.", specialities: "Video editing, effects, transitions, social media optimization.", quality: "Smooth performance even on mobile devices.", extra: "Popular among TikTok and YouTube creators.", link: "https://capcut.com" },
+      figma: { title: "Figma", achievements: "Revolutionized UI/UX design with cloud-based tools.", specialities: "Real-time collaboration, prototyping, design systems.", quality: "Accessible anywhere with internet connection.", extra: "Acquired by Adobe for $20 billion in 2022.", link: "https://figma.com" }
+    };
+
+    const modal = document.getElementById('infoModal');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalClose = document.getElementById('modalClose');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalAchievements = document.getElementById('modalAchievements');
+    const modalSpecialities = document.getElementById('modalSpecialities');
+    const modalQuality = document.getElementById('modalQuality');
+    const modalExtra = document.getElementById('modalExtra');
+    const modalLink = document.getElementById('modalLink');
+
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => {
+        const company = card.getAttribute('data-company');
+        const data = businessData[company];
+        if (data) {
+          modalTitle.textContent = data.title;
+          modalAchievements.textContent = "Achievements: " + data.achievements;
+          modalSpecialities.textContent = "Specialities: " + data.specialities;
+          modalQuality.textContent = "Quality: " + data.quality;
+          modalExtra.textContent = "Extra: " + data.extra;
+          modalLink.href = data.link;
+          modal.style.display = 'block';
+          modalOverlay.style.display = 'block';
+        }
+      });
+    });
+
+    modalClose.addEventListener('click', () => {
+      modal.style.display = 'none';
+      modalOverlay.style.display = 'none';
+    });
+
+    modalOverlay.addEventListener('click', () => {
+      modal.style.display = 'none';
+      modalOverlay.style.display = 'none';
+    });
+
+    // Add Service Form Logic
+    const serviceForm = document.getElementById('serviceForm');
+    const gridContainer = document.querySelector('#collections .grid');
+
+    serviceForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const title = document.getElementById('serviceTitle').value.trim();
+      const specs = document.getElementById('serviceSpecs').value.trim();
+      const link = document.getElementById('serviceLink').value.trim();
+      const imageFile = document.getElementById('serviceImage').files[0];
+
+      if (!title || !specs || !link || !imageFile) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const card = document.createElement('article');
+        card.classList.add('card');
+        card.innerHTML = `
+          <img src="${event.target.result}" alt="${title}">
+          <div class="meta">
+            <div class="avatar"></div>
+            <div>
+              <div class="title">${title}</div>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          modalTitle.textContent = title;
+          modalAchievements.textContent = "Specifications: " + specs;
+          modalSpecialities.textContent = "";
+          modalQuality.textContent = "";
+          modalExtra.textContent = "";
+          modalLink.href = link;
+          modal.style.display = 'block';
+          modalOverlay.style.display = 'block';
+        });
+
+        gridContainer.appendChild(card);
+        serviceForm.reset();
+      };
+
+      reader.readAsDataURL(imageFile);
+    });
+  </script>
+</body>
+</html>
